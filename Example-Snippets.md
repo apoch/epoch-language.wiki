@@ -4,6 +4,8 @@ Curious what the language looks like, or how certain common coding problems are 
 ## Hello World
 Here's a simple example of what Epoch programs look like. This is a slightly over-engineered version of Hello World that illustrates some common type system idioms from Epoch:
 
+```
+
     //
     // A simple Epoch program
     //
@@ -32,6 +34,8 @@ Here's a simple example of what Epoch programs look like. This is a slightly ove
         Display(hello)
         Display(blank)
     }
+
+```
 
 
 ## More Examples
