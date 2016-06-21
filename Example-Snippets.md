@@ -33,6 +33,21 @@ Here's a simple example of what Epoch programs look like. This is a slightly ove
         Display(blank)
     }
 
+## String Concatenation
+Strings are a first-class type in Epoch. Concatenation is expressed using the `;` operator to disambiguate from arithmetic addition:
+
+```
+entrypoint :
+{
+    string h = "Hello"
+    string s = " "
+    string w = "World"
+
+    string message = h ; s ; w
+    print(message)
+}
+```
+
 ## More Examples
 There is plenty more to see! We recommend exploring the `.epoch` files in the repository for more examples of how the code looks and feels.
 
