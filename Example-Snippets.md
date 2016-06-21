@@ -2,9 +2,7 @@
 Curious what the language looks like, or how certain common coding problems are solved in Epoch? Look no further!
 
 ## Hello World
-This is a slightly over-engineered version of Hello World that illustrates some common type system idioms from Epoch:
-
-Here's a simple example of what Epoch programs look like.
+Here's a simple example of what Epoch programs look like. This is a slightly over-engineered version of Hello World that illustrates some common type system idioms from Epoch:
 
     //
     // A simple Epoch program
