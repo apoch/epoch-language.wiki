@@ -2,10 +2,8 @@
 Curious what the language looks like, or how certain common coding problems are solved in Epoch? Look no further!
 
 ## Hello World
-Here's a simple example of what Epoch programs look like. This is a slightly over-engineered version of Hello World that illustrates some common type system idioms from Epoch:
-
-```
-
+<details>
+<summary>Here's a simple example of what Epoch programs look like. This is a slightly over-engineered version of Hello World that illustrates some common type system idioms from Epoch:</summary>
     //
     // A simple Epoch program
     //
@@ -34,9 +32,7 @@ Here's a simple example of what Epoch programs look like. This is a slightly ove
         Display(hello)
         Display(blank)
     }
-
-```
-
+</details>
 
 ## More Examples
 There is plenty more to see! We recommend exploring the `.epoch` files in the repository for more examples of how the code looks and feels.
