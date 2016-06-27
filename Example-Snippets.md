@@ -1,10 +1,10 @@
 # Example Epoch Snippets
 Curious what the language looks like, or how certain common coding problems are solved in Epoch? Look no further!
 
- * [[Arithmetic|Example-Snippets#arithmetic]
- * [[Assertions|Example-Snippets#assertions]
- * [[Hello World|Example-Snippets#hello-world]
- * [[String Concatenation|Example-Snippets#string-concatenation]
+ * [[Arithmetic|Example-Snippets#arithmetic]]
+ * [[Assertions|Example-Snippets#assertions]]
+ * [[Hello World|Example-Snippets#hello-world]]
+ * [[String Concatenation|Example-Snippets#string-concatenation]]
 
   
 ## Arithmetic
