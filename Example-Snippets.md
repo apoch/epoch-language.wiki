@@ -1,6 +1,12 @@
 # Example Epoch Snippets
 Curious what the language looks like, or how certain common coding problems are solved in Epoch? Look no further!
 
+ * [[Arithmetic|Example-Snippets#arithmetic]
+ * [[Assertions|Example-Snippets#assertions]
+ * [[Hello World|Example-Snippets#hello-world]
+ * [[String Concatenation|Example-Snippets#string-concatenation]
+
+  
 ## Arithmetic
 Doing math on both integers and floating point types should be comfortable and familiar:
 
