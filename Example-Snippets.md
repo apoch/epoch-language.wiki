@@ -48,6 +48,24 @@ entrypoint :
 }
 ```
 
+## Arithmetic
+Doing math on both integers and floating point types should be comfortable and familiar:
+
+```
+entrypoint :
+{
+    integer test = 40
+    integer more = 4
+    integer less = 2
+    integer math = 6
+    integer stuff = 111
+    integer rocks = 1
+
+    integer result = (test + more) - less    // 42
+    integer evil = math * stuff / rocks      // 666
+}
+```
+
 ## More Examples
 There is plenty more to see! We recommend exploring the `.epoch` files in the repository for more examples of how the code looks and feels.
 
