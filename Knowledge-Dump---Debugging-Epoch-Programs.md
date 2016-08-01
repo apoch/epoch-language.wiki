@@ -61,5 +61,5 @@ It seems that the following components are necessary and sufficient to get a usa
  * Notably, TPI (Type) information is not necessary although it will severely limit the debugging experience to not have it.
  * The IPI stream is still a mystery although it apparently mimics the TPI stuff in a lot of ways?
 
-The implementation against `MSPDB140.dll` can be seen [here](https://github.com/apoch/epoch-language/blob/master/EpochPDB/EpochPDB/EpochPDB.cpp). The Epoch implementation of "raw" emission can be seen in this folder](https://github.com/apoch/epoch-language/tree/master/EpochDevTools/PDB).
+The implementation against `MSPDB140.dll` can be seen [here](https://github.com/apoch/epoch-language/blob/master/EpochPDB/EpochPDB/EpochPDB.cpp). The Epoch implementation of "raw" emission can be seen in [this folder](https://github.com/apoch/epoch-language/tree/master/EpochDevTools/PDB).
 
