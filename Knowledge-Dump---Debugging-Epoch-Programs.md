@@ -40,3 +40,26 @@ Ultimately the project is moving forward and we are very close to supporting a m
 
  * For about a week we had a problem where Visual Studio would show function names, but WinDbg wouldn't. More interestingly, WinDbg would show source code, and Visual Studio wouldn't! It turns out this is down to messing up two things: *section contributions* in the `PDB`, and a lack of a *section symbol* describing the `.text` PE section for the compiled binary. Fixing up the contributions logic and adding a symbol to map addresses into the correct space resolved this weird behavior.
  * A huge amount of insight was gained by reading the code for `cv2pdb`, `DIA2Dump`, and most recently, `cvdump`. We plan to try and coalesce this information into the Epoch compiler and document it for posterity. Ideally any novel language built on LLVM should be able to benefit from this `PDB` emission pipeline, even though it does technically require a Visual Studio installation to work.
+
+
+## Entering the month of August 2016
+
+Another tool came to light from poking the LLVM mailing lists - `llvm-pdbdump`. This is by far the most comprehensive resource we've found yet for `PDB` emission. It includes the capability to emit a complete `MSF` (Multi-Stream Format) file, which is the parent/container format for `PDB` data. Based on this tool we are now writing a raw `PDB` emission pipeline that integrates with the compiler to generate `PDB` debug data for Epoch programs as they are compiled, rather than a post-hoc second step.
+
+### Building a minimal PDB
+
+It seems that the following components are necessary and sufficient to get a usable debug experience from Visual Studio 2015 and WinDbg:
+
+ * A usable `MSF` file to host the data. Currently we do this with `MSPDB140.dll` integration but as noted above we also have a raw `MSF` generator in the works.
+ * A PDB Information stream that contains a GUID and "age" value of the same values as the `.debug` COFF section in the image (`.EXE`) to be debugged (see the [`WriteDebugStub` function implementation](https://github.com/apoch/epoch-language/blob/master/EpochDevTools/Compiler/Exe.epoch) for details).
+ * A DBI stream with associated contents:
+    * A Section for the `.text` section in the final `.EXE` image. It is not clear if additional sections are necessary, but setting up valid `COFF` section data is highly recommended as it makes it easier to align the addresses of code in the final image with addresses as computed by the `PDB` consumer.
+    * A Module for code. Only one is needed and it may be useful to have multiples for separate compilation but this seems to be pretty flexible so far.
+    * The Module contains symbol data. From the perspective of a consumer of `MSPDB140.dll` this is just a matter of feeding CodeView data from LLVM/etc. directly into the `AddSymbols` function. There is some fixup needed to handle relocations, and one additional `S_SECTION` symbol should be added to help the debugger map the code addresses to a `COFF` section.
+    * Each publicly visible CodeView symbol from the module should be fed through a call to `AddPublic2` as well. This ensures that the debuggers will see the symbol, but it doesn't seem to prevent non-publicized symbols from occasionally working as well.
+    * The Machine Type of the DBI stream should probably be set but it doesn't seem to be a problem if it's bogus or zero.
+ * Notably, TPI (Type) information is not necessary although it will severely limit the debugging experience to not have it.
+ * The IPI stream is still a mystery although it apparently mimics the TPI stuff in a lot of ways?
+
+The implementation against `MSPDB140.dll` can be seen [here](https://github.com/apoch/epoch-language/blob/master/EpochPDB/EpochPDB/EpochPDB.cpp). The Epoch implementation of "raw" emission can be seen in this folder](https://github.com/apoch/epoch-language/tree/master/EpochDevTools/PDB).
+
