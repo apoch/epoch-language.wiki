@@ -1,6 +1,12 @@
 # Epoch Knowledge Dump Series
 ## Debugging Epoch Programs Using Native Windows Tools
 
+### Living Document Alert!
+
+This page is continually undergoing revisions and updates as we progress with the debug support project. Be sure to check back frequently for the latest developments. Also, be sure to read to the end of the page for the most complete and up-to-date status information.
+
+## Introduction
+
 One of the key usability traits of a new programming language is the debugging experience. Without a solid set of tools for debugging, any novel language faces a serious uphill battle for adoption. Epoch has been since its inception a *pragmatic* language first and foremost; if it doesn't help get work done, it isn't doing its job. Debugging is no exception (pardon the pun) so we want to have a first-class debugging experience ready for future Epoch programmers.
 
 One option for great debuggability of new languages is to build the debug tools by hand. In fact this was largely the plan for Epoch for a long time. We need to emit comprehensive metadata about the code anyways for garbage collection purposes, so why not hitchhike on that data and deliver a custom debugger?
@@ -62,4 +68,10 @@ It seems that the following components are necessary and sufficient to get a usa
  * The IPI stream is still a mystery although it apparently mimics the TPI stuff in a lot of ways?
 
 The implementation against `MSPDB140.dll` can be seen [here](https://github.com/apoch/epoch-language/blob/master/EpochPDB/EpochPDB/EpochPDB.cpp). The Epoch implementation of "raw" emission can be seen in [this folder](https://github.com/apoch/epoch-language/tree/master/EpochDevTools/PDB).
+
+## August 7, 2016
+
+The first version of completely fabricated PDBs is now checked in to version control (see "raw" emission link above). Most of the work involved stepping through the disassembly of `MSPDB140.dll` and hand-correlating the code to the `microsoft-pdb` repo. This proved necessary because the code for the `PDB` handlers does not compile as it stands in the Microsoft repo. This makes understanding the runtime flow of the code mildly awkward, but nothing that can't be solved with a healthy familiarity with x64 ASM and a willingness to spend a lot of time in a debugger.
+
+In any event, we now have a PDB that loads cleanly in multiple tools (as cited previously in this article) and also serves up working debug information for both Visual Studio 2015 and WinDbg. It is highly hard-coded and many hacky workarounds remain. Getting this PDB generation up to production quality will still take some time, but it is a very encouraging and promising milestone that we can completely bypass black-box tools to generate this data.
 
