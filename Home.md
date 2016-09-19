@@ -23,6 +23,7 @@ See the [[Example Epoch Snippets|Example-Snippets]] page for a showcase of small
    * Carefully written Epoch is competitive with C++ in synthetic benchmarks
  * Optional garbage collection for memory management
  * Native 64-bit support on Windows (Work In Progress)
+ * Visual Studio 2015 integration - create, develop, debug, and profile Epoch code from VS! (Work In Progress)
 
 ## What's Coming
  * First-class lexical closures
@@ -31,6 +32,6 @@ See the [[Example Epoch Snippets|Example-Snippets]] page for a showcase of small
  * Deterministic resource control model (think RAII)
  * Fully native integration with garbage collector engine
  * Broader platform support
- * Full custom IDE with highlighting, syntax completion, integrated debugger, profiler, and more
+
 
 
