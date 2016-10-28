@@ -58,4 +58,4 @@ See the [Example Epoch Snippets](https://github.com/apoch/epoch-language/wiki/Ex
 
 
 # Experimental Releases
-Please see the [Experimental Startup Guide](https://github.com/apoch/epoch-language/wiki) for information on experimental releases.
+Please see the [Experimental Startup Guide](https://github.com/apoch/epoch-language/wiki/Experimental-Startup-Guide) for information on experimental releases.
