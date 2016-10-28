@@ -57,5 +57,5 @@ See the [Example Epoch Snippets](https://github.com/apoch/epoch-language/wiki/Ex
 * Exporting Epoch code from DLLs
 
 
-# The Wiki
-More documentation is available on [the Wiki](https://github.com/apoch/epoch-language/wiki).
+# Experimental Releases
+Please see the [Experimental Startup Guide](https://github.com/apoch/epoch-language/wiki) for information on experimental releases.
