@@ -52,12 +52,12 @@ There is a handful of stuff to do here:
  * Polish implementation of MSBuild support
  * Clean up legacy `.EPRJ` project file format
  * Add UI option for GUI versus console-mode binaries
- * Change AnyCPU configuration to x64-only
- * Default value for `($OutputName)` so that new projects build cleanly
+ * Add file associations in WiX installer
+ * Temporary objects belong in `obj\x64\$(Configuration)` ideally (N.B. the PDB output belongs next to `$(OutputName)`)
+ * Fix the "Clean" build task to properly remove all temporaries
 
-
-# Editor folding/outlining
-Support for curly-brace folding as well as brace matching should be implemented in the Visual Studio extensions. Smart indentation and automatic formatting would be a strong plus.
+# Editor formatting extensions
+Smart indentation and automatic formatting would be a strong plus.
 
 
 # Syntax highlighting and hinting
