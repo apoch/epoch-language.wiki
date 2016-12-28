@@ -10,8 +10,12 @@ Support for contiguous allocations of data objects is a high priority for future
 
 The plan is to expand the prototype BGFX library integration once arrays are in place. Emitting PDB debug data is another high priority candidate for demonstrating array usage in the wild.
 
+*End of 2016 Update:* Statically allocated arrays of fixed size are now mostly supported. Some parsing and IR support for arrays of structures as well as structures of arrays is still needed. Dynamic bounds checking is not implemented. Overall, the groundwork is largely established but plenty of work remains.
+
 ## Pattern Matching Dispatchers
 64-bit type-based pattern matching (aka sum type decomposition) needs to be finished. Underlying this is work on the 64-bit implementation of sum type objects themselves. Inline pattern matching and value-based dispatch also need to be done.
+
+*End of 2016 Update:* Most cases of type dispatch via function overloads are implemented. There are some edge cases that need attention but enough is functional to write working code. Inline dispatchers and value-based dispatchers still need to be built.
 
 ## Tasks
 The Epoch task model needs extensive design work prior to inclusion in the language. It is likely that a 1.0 candidate could be shipped without tasks for the sake of expediency.
