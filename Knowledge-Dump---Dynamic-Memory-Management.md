@@ -46,3 +46,60 @@ The design and development of Epoch have been heavily informed by the author's e
 
 ## Resource Handoff
 Supporting multiple allocation strategies is all well and good, but in order for real software to work, memory references *between* strategies must be supported. For example, it must be possible to allocate a GC-controlled object that has references to a manually managed memory heap, and vice versa. Restricting this too much would create an undue burden on the programmer to segregate all resources perfectly. Moreover, such restriction also limits the kinds of programs that can be written in Epoch.
+
+
+## Code Sketch 1
+```
+// Define a structure of some interesting data
+// Note that it has a reference count field
+structure Payload :
+    string Text,
+    integer RefCount
+
+// This will be our "smart pointer" object type
+structure<type T> SmartRef :
+    T ref Target
+
+// Define an acquisition strategy for the SmartRef template type
+acquire<type T> SmartRef<T> ref this :
+{
+    AtomicIncrement(this.Target.RefCount)
+}
+
+// Define a release strategy for the SmartRef
+release<type T> SmartRef<T> ref this:
+{
+    if(AtomicDecrement(this.Target.RefCount) == 0)
+    {
+        delete(this.Target)
+    }
+}
+
+// Define some helpers for the SmartRef
+with<type T> SmartRef<T> ref this :
+{
+    PeekRefCount : -> this.Target.RefCount
+}
+
+// Define some messages to operate on the payload
+with Payload ref this :
+{
+    Print : { print(this.Text) }
+}
+
+
+// Now use it!
+entrypoint :
+{
+    // Create a smart reference to a newly allocated object
+    // The object will drop its reference count and be freed
+    // when this reference goes out of scope, RAII style.
+    SmartRef<Payload> obj = new Payload("Test", 0)
+
+    // While the object is alive, we can send messages to it.
+    obj.Target => Print()
+
+    // We can also send messages to our smart pointer object!
+    print(cast<string>(obj => PeekRefCount()))
+}
+```
