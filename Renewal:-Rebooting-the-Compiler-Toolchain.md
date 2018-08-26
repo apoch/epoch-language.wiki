@@ -35,6 +35,7 @@ This is mostly off the cuff and may be missing some important steps; please file
 10. This will launch the Experimental instance of Visual Studio, where you can play with the Epoch ecosystem. Until packaging and installing the VS extension is a priority, this is the way to get to Epoch stuff.
 11. You can import your VS settings into the Experimental instance to save some headache with redoing your environment and customizations.
 12. In the VS Experimental Instance, you should be able to create a new Epoch project. It'll start off with a basic Hello World implementation in it. Make sure this compiles and runs and works.
-13. The good stuff is in `EpochRoot\EpochCompiler\EpochCompiler.sln` for the time being.
-14. If you make it all the way here, you're all set for working with Epoch (either legacy or renewal editions)
+13. You will probably have to copy the DLL files from `Epoch32` to wherever the .EXEs are built to. Otherwise they may not run and will almost certainly not provide helpful error messages.
+14. The good stuff is in `EpochRoot\EpochCompiler\EpochCompiler.sln` for the time being.
+15. If you make it all the way here, you're all set for working with Epoch (either legacy or renewal editions)
 
